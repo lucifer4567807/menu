@@ -100,7 +100,7 @@
     .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
     .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .title { margin: 0; font-size: 1.05rem; }
-    .price { font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+    .price { font-weight: 700; color: var(--accent-dark); white-space: nowrap; font-size: 0.92rem; }
     .desc { margin: 8px 0 14px; color: var(--muted); font-size: 0.9rem; line-height: 1.45; flex: 1; }
     .qty-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .qty-btn {
@@ -140,7 +140,7 @@
       <div class="top-row">
         <div>
           <h1 id="shopName">مطبخ الجدة</h1>
-          <p class="subtitle" id="shopNote">اطلب مباشرة عبر واتساب أو اتصال</p>
+          <p class="subtitle" id="shopNote">الطلبات عبر واتساب أو اتصال مباشر</p>
         </div>
         <a class="call-btn" id="callLink" href="tel:0544978673">اتصال: 0544978673</a>
       </div>
@@ -178,6 +178,14 @@
     const MENU_ITEMS = [
       {
         id: 1,
+        name: "صينية موالح (7 أشكال)",
+        category: "صواني",
+        price: null,
+        desc: "تضم 7 أشكال: كبة، كفتة، ملفوف، ورق عنب، سمبوسة 3 أشكال، وسبرنج رول.",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 2,
         name: "ورق عنب (140 حبة)",
         category: "محاشي",
         price: 120,
@@ -185,7 +193,7 @@
         img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 2,
+        id: 3,
         name: "ملفوف (140 حبة)",
         category: "محاشي",
         price: 100,
@@ -193,7 +201,7 @@
         img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 3,
+        id: 4,
         name: "سمبوسة دجاج وأعشاب (60 حبة)",
         category: "سمبوسة ولفائف",
         price: 80,
@@ -201,7 +209,7 @@
         img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 4,
+        id: 5,
         name: "سمبوسة دجاج وخضار (60 حبة)",
         category: "سمبوسة ولفائف",
         price: 80,
@@ -209,52 +217,68 @@
         img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 5,
+        id: 6,
+        name: "سمبوسة بالورقيات",
+        category: "سمبوسة ولفائف",
+        price: null,
+        desc: "سمبوسة محشوة بالورقيات الطازجة.",
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 7,
         name: "سبرنج رول (60 حبة)",
         category: "سمبوسة ولفائف",
-        price: 80,
+        price: null,
         desc: "بوكس 60 حبة سبرنج رول جاهز للقلي أو الخبز.",
         img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 6,
+        id: 8,
         name: "أصابع الجبن (150 حبة)",
         category: "سمبوسة ولفائف",
-        price: 100,
+        price: null,
         desc: "بوكس 150 حبة أصابع جبن مقرمشة.",
         img: "https://images.unsplash.com/photo-1548340748-6d2b7d7da280?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 7,
+        id: 9,
         name: "سمبوسة صغيرة بالجبن (150 حبة)",
         category: "سمبوسة ولفائف",
-        price: 100,
+        price: null,
         desc: "بوكس 150 حبة سمبوسة ميني محشوة بالجبن.",
         img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
       },
       {
-        id: 8,
-        name: "كبة سادة (حبة)",
-        category: "كبة وكفتة",
-        price: 2,
-        desc: "السعر للحبة الواحدة السادة.",
-        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=70"
-      },
-      {
-        id: 9,
-        name: "كبة بالمكسرات (حبة)",
-        category: "كبة وكفتة",
-        price: 3,
-        desc: "السعر للحبة الواحدة المحشوة بالمكسرات.",
-        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=70"
-      },
-      {
         id: 10,
+        name: "كبة سادة",
+        category: "كبة وكفتة",
+        price: null,
+        desc: "كبة سادة محضرة بعناية.",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 11,
+        name: "كبة بالمكسرات",
+        category: "كبة وكفتة",
+        price: null,
+        desc: "كبة محشوة بالمكسرات.",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 12,
         name: "كفتة (35 حبة)",
         category: "كبة وكفتة",
-        price: 50,
+        price: null,
         desc: "بوكس 35 حبة كفتة متبلة.",
         img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 13,
+        name: "بسبوسة بالجبنة الكيري",
+        category: "حلويات",
+        price: null,
+        desc: "بسبوسة طرية محشوة بجبنة كيري.",
+        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=70"
       }
     ];
 
@@ -265,6 +289,10 @@
     const callLink = document.getElementById("callLink");
     callLink.href = `tel:${CONFIG.phoneDisplay}`;
     callLink.textContent = `اتصال: ${CONFIG.phoneDisplay}`;
+
+    function formatPrice(price) {
+      return typeof price === "number" ? `${price} ${CONFIG.currency}` : "حسب الطلب";
+    }
 
     function renderCats() {
       const cats = ["الكل", ...new Set(MENU_ITEMS.map(i => i.category))];
@@ -304,7 +332,7 @@
             <div class="card-body">
               <div class="row">
                 <h2 class="title">${item.name}</h2>
-                <span class="price">${item.price} ${CONFIG.currency}</span>
+                <span class="price">${formatPrice(item.price)}</span>
               </div>
               <p class="desc">${item.desc}</p>
               <div class="qty-box">
@@ -331,19 +359,29 @@
 
       let total = 0;
       let count = 0;
+      let hasUnpriced = false;
+
       const lines = entries.map(([id, qty]) => {
         const item = MENU_ITEMS.find(i => i.id === Number(id));
-        const sub = item.price * qty;
-        total += sub;
         count += qty;
-        return `• ${item.name} × ${qty} = ${sub} ${CONFIG.currency}`;
+        if (typeof item.price === "number") {
+          const sub = item.price * qty;
+          total += sub;
+          return `• ${item.name} × ${qty} = ${sub} ${CONFIG.currency}`;
+        }
+        hasUnpriced = true;
+        return `• ${item.name} × ${qty} (السعر حسب الطلب)`;
       });
 
-      summary.textContent = `${count} أصناف — الإجمالي: ${total} ${CONFIG.currency}`;
+      const totalText = total > 0
+        ? `الإجمالي: ${total} ${CONFIG.currency}${hasUnpriced ? " + أصناف حسب الطلب" : ""}`
+        : "السعر حسب الطلب";
+
+      summary.textContent = `${count} أصناف — ${totalText}`;
       btn.disabled = false;
       btn.onclick = () => {
         const text = encodeURIComponent(
-          `مرحباً ${CONFIG.shopName}، أود طلب:\n${lines.join("\n")}\nالإجمالي: ${total} ${CONFIG.currency}`
+          `مرحباً ${CONFIG.shopName}، أود طلب:\n${lines.join("\n")}\n${totalText}`
         );
         window.open(`https://wa.me/${CONFIG.whatsappPhone}?text=${text}`, "_blank");
       };
