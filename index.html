@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منيو المطعم</title>
+  <title>مطبخ الجدة - المنيو</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -20,20 +20,38 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(250, 247, 242, 0.94);
+      background: rgba(250, 247, 242, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 16px;
     }
     .wrap { max-width: 960px; margin: 0 auto; }
-    h1 { margin: 0 0 4px; font-size: 1.5rem; }
-    .subtitle { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.55rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .call-btn {
+      text-decoration: none;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; }
     input[type="search"] {
       flex: 1 1 220px;
@@ -119,8 +137,13 @@
 <body>
   <header>
     <div class="wrap">
-      <h1 id="shopName">اسم المكان</h1>
-      <p class="subtitle" id="shopNote">اطلب مباشرة عبر واتساب بدون أي رسوم</p>
+      <div class="top-row">
+        <div>
+          <h1 id="shopName">مطبخ الجدة</h1>
+          <p class="subtitle" id="shopNote">اطلب مباشرة عبر واتساب أو اتصال</p>
+        </div>
+        <a class="call-btn" id="callLink" href="tel:0544978673">اتصال: 0544978673</a>
+      </div>
       <div class="controls">
         <input id="searchInput" type="search" placeholder="ابحث عن صنف..." />
         <div class="cats" id="catsBar"></div>
@@ -144,38 +167,94 @@
   </div>
 
   <script>
-    // عدّل البيانات دي حسب مكانك
     const CONFIG = {
-      shopName: "ركن القهوة والمطبخ",
-      shopNote: "توصيل سريع داخل المنطقة • الدفع عند الاستلام",
-      whatsappPhone: "201000000000", // كود الدولة + الرقم بدون أصفار بادئة أو +
-      currency: "ج.م"
+      shopName: "مطبخ الجدة",
+      shopNote: "الطلبات عبر واتساب أو اتصال مباشر",
+      whatsappPhone: "966544978673",
+      phoneDisplay: "0544978673",
+      currency: "ريال سعودي"
     };
 
     const MENU_ITEMS = [
       {
         id: 1,
-        name: "لاتيه ساخن",
-        category: "مشروبات",
-        price: 75,
-        desc: "إسبريسو مزدوج مع حليب مبخر ناعم.",
-        img: "https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=600&q=70"
+        name: "ورق عنب (140 حبة)",
+        category: "محاشي",
+        price: 120,
+        desc: "بوكس 140 حبة ورق عنب محضر طازج.",
+        img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=70"
       },
       {
         id: 2,
-        name: "برجر كلاسيك",
-        category: "أطباق رئيسية",
-        price: 190,
-        desc: "لحم بقري مشوي مع صوص خاص وبطاطس.",
-        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=70"
+        name: "ملفوف (140 حبة)",
+        category: "محاشي",
+        price: 100,
+        desc: "بوكس 140 حبة ملفوف بتتبيلة منزلية.",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=70"
       },
       {
         id: 3,
-        name: "تشيز كيك توت",
-        category: "حلويات",
-        price: 110,
-        desc: "طبقة كريمية غنية مع صوص توت طازج.",
-        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=70"
+        name: "سمبوسة دجاج وأعشاب (60 حبة)",
+        category: "سمبوسة ولفائف",
+        price: 80,
+        desc: "النوع الأول: دجاج، شبت، بقدونس، وكزبرة.",
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 4,
+        name: "سمبوسة دجاج وخضار (60 حبة)",
+        category: "سمبوسة ولفائف",
+        price: 80,
+        desc: "النوع الثاني: دجاج، خضار، جزر، بطاطس، وبازلاء.",
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 5,
+        name: "سبرنج رول (60 حبة)",
+        category: "سمبوسة ولفائف",
+        price: 80,
+        desc: "بوكس 60 حبة سبرنج رول جاهز للقلي أو الخبز.",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 6,
+        name: "أصابع الجبن (150 حبة)",
+        category: "سمبوسة ولفائف",
+        price: 100,
+        desc: "بوكس 150 حبة أصابع جبن مقرمشة.",
+        img: "https://images.unsplash.com/photo-1548340748-6d2b7d7da280?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 7,
+        name: "سمبوسة صغيرة بالجبن (150 حبة)",
+        category: "سمبوسة ولفائف",
+        price: 100,
+        desc: "بوكس 150 حبة سمبوسة ميني محشوة بالجبن.",
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 8,
+        name: "كبة سادة (حبة)",
+        category: "كبة وكفتة",
+        price: 2,
+        desc: "السعر للحبة الواحدة السادة.",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 9,
+        name: "كبة بالمكسرات (حبة)",
+        category: "كبة وكفتة",
+        price: 3,
+        desc: "السعر للحبة الواحدة المحشوة بالمكسرات.",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 10,
+        name: "كفتة (35 حبة)",
+        category: "كبة وكفتة",
+        price: 50,
+        desc: "بوكس 35 حبة كفتة متبلة.",
+        img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=70"
       }
     ];
 
@@ -183,6 +262,9 @@
 
     document.getElementById("shopName").textContent = CONFIG.shopName;
     document.getElementById("shopNote").textContent = CONFIG.shopNote;
+    const callLink = document.getElementById("callLink");
+    callLink.href = `tel:${CONFIG.phoneDisplay}`;
+    callLink.textContent = `اتصال: ${CONFIG.phoneDisplay}`;
 
     function renderCats() {
       const cats = ["الكل", ...new Set(MENU_ITEMS.map(i => i.category))];
